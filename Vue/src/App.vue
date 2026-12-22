@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Chat from '@/components/ChatInterface.vue';
-import 'devextreme/dist/css/dx.fluent.blue.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 </script>
 
 <template>
