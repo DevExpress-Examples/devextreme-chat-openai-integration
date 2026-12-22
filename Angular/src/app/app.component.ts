@@ -1,17 +1,16 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { type DxChatTypes } from 'devextreme-angular/ui/chat';
 import { Observable } from "rxjs";
 import { AppService } from "./app.service";
 import { loadMessages } from "devextreme/localization";
 import { DataSource } from 'devextreme-angular/common/data';
 import { DxButtonModule, DxChatModule } from 'devextreme-angular';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [DxButtonModule, DxChatModule, NgIf, AsyncPipe],
+  imports: [DxButtonModule, DxChatModule, AsyncPipe],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
@@ -23,9 +22,9 @@ export class AppComponent {
 
   alerts$: Observable<DxChatTypes.Alert[]>;
 
-  copyButtonIcon: string;
+  copyButtonIcon = signal('copy');
 
-  isDisabled = false;
+  isDisabled = signal(false);
 
   regenerationText: string;
 
@@ -37,7 +36,6 @@ export class AppComponent {
     this.alerts$ = this.appService.alerts$;
     this.typingUsers$ = this.appService.typingUsers$;
     this.regenerationText = this.appService.REGENERATION_TEXT;
-    this.copyButtonIcon = "copy";
   }
   convertToHtml(message: DxChatTypes.Message): string {
     return this.appService.convertToHtml(message.text || "");
@@ -45,34 +43,34 @@ export class AppComponent {
 
 
   async onMessageEntered(e: DxChatTypes.MessageEnteredEvent) {
-    this.isDisabled = true;
+    this.isDisabled.set(true);
     try {
       await this.appService.onMessageEntered(e);
     } finally {
-      this.isDisabled = false;
+      this.isDisabled.set(false);
     }
   }
 
   onCopyButtonClick(message: DxChatTypes.Message) {
     navigator.clipboard?.writeText(message.text ?? "");
 
-    this.copyButtonIcon = "check";
+    this.copyButtonIcon.set("check");
 
     setTimeout(() => {
-      this.copyButtonIcon = "copy";
+      this.copyButtonIcon.set("copy");
     }, 2500);
   }
 
   async onRegenerateButtonClick() {
     this.appService.updateLastMessage();
     this.appService.toggleDisabledState(true, undefined);
-    this.isDisabled = true;
+    this.isDisabled.set(true);
 
     try {
       await this.appService.regenerate();
     } finally {
       this.appService.toggleDisabledState(false, undefined);
-      this.isDisabled = false;
+      this.isDisabled.set(false);
     }
   }
 }
