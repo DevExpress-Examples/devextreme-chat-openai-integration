@@ -4,7 +4,7 @@ For more information about this example check the [Readme](../README.md).
 
 ## Build and Run
 
-Prerequisites: .NET 8 SDK, Node.js (for npm/gulp resource bundling).
+Prerequisites: .NET 10 SDK, Node.js. `npm install` restores the client libraries; the `CopyFilesFromNodeModules` target of the project copies them to `wwwroot` at build time.
 
 Restore and build:
 ```sh
@@ -28,5 +28,3 @@ Client-side API basics:
 * Get instance: https://js.devexpress.com/DevExtreme/Guide/jQuery_Components/Component_Configuration_Syntax/#Get_a_UI_Component_Instance
 
 To get more help with DevExtreme, submit a ticket through the [Support Center](https://supportcenter.devexpress.com/ticket/create).
-
-
