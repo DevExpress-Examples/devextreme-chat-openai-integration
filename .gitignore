@@ -306,4 +306,9 @@ TesterMetadata.xml
 
 */wwwroot/*
 
+# Re-enter the css/ directory (otherwise nested re-includes are ignored)
+!*/wwwroot/css/
+*/wwwroot/css/*
+
+# Keep hand-written assets
 !*/wwwroot/css/Site.css
