@@ -27,7 +27,7 @@
     "devextreme-dist": "26.2.3",
     "devextreme-quill": "1.8.0",
     "jquery": "^3.7.1",
-    "openai": "^5.9.0",
+    "openai": "^7.82.1",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
