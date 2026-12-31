@@ -32,13 +32,3 @@ Vite docs: https://vite.dev/
 DevExtreme React docs: https://js.devexpress.com/React/Documentation
 
 To get more help with DevExtreme, submit a ticket through the [Support Center](https://supportcenter.devexpress.com/ticket/create).
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
-
-## Further help
-
-You can learn more about React in the [React documentation](https://18.react.dev/learn).
-
-To get more help on DevExtreme submit an issue in the [Support Center](https://www.devexpress.com/Support/Center/Question/Create)
